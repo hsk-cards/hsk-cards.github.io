@@ -1,0 +1,5 @@
+# в репозитории только сайт (docs/) и README
+/*
+!/docs/
+!/README.md
+!/.gitignore
