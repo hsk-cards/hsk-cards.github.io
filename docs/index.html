@@ -5,69 +5,123 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Карточки HSK 1</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#df7b69">
+<meta name="theme-color" content="#fbe7dd">
 <link rel="icon" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" href="icon-192.png?v=2">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="HSK 1">
 <style>
-:root,:root[data-look="peach"]{--bg:#f4b8a0;--bg2:#df7b69;--card:#fff5ea;--ink:#3d2420;--mute:#76463a;--line:#f0cdb8;--acc:#f4ab96;--acc2:#fde3d6;--onacc:#3d1810;--accT:#a8432e;color-scheme:light}
-:root[data-look="apricot"]{--bg:#f6c9a6;--bg2:#d98a62;--card:#fffaf0;--ink:#3a2418;--mute:#704b37;--line:#efd6bd;--acc:#f0b48f;--acc2:#fbe6d2;--onacc:#3a1c0e;--accT:#9f4a22;color-scheme:light}
-:root[data-look="mint"]{--bg:#cfe0d6;--bg2:#8fb5a8;--card:#fbf8f0;--ink:#1f3b36;--mute:#46655e;--line:#d3e2da;--acc:#f2b29d;--acc2:#fbe3d9;--onacc:#3b1a12;--accT:#a34a31;color-scheme:light}
-:root[data-look="night"]{--bg:#1e2733;--bg2:#34404e;--card:#26303d;--ink:#fde9dc;--mute:#d2bdb0;--line:#3a4656;--acc:#ff9a7d;--acc2:#3d3236;--onacc:#2a1a14;--accT:#ff9a7d;color-scheme:dark}
-:root{--hfont:"ZCOOL KuaiLe";--hscale:1;--z:1}
+:root,:root[data-look="peach"]{--bg:#fbe7dd;--bg2:#f9d9cd;--card:#fffaf5;--ink:#3d2420;--mute:#76463a;--line:#f0d6c8;--acc:#f3ad99;--acc2:#fdebe2;--onacc:#3d1810;--accT:#a03f2b;color-scheme:light}
+:root[data-look="apricot"]{--bg:#fbeedd;--bg2:#f7dfc4;--card:#fffcf5;--ink:#3a2418;--mute:#704b37;--line:#efdcc4;--acc:#f0bb8b;--acc2:#fcefdf;--onacc:#3a1c0e;--accT:#97471f;color-scheme:light}
+:root[data-look="mint"]{--bg:#e6f0ea;--bg2:#cde3d9;--card:#fdfcf7;--ink:#1f3b36;--mute:#426059;--line:#d6e4dc;--acc:#f2b7a3;--acc2:#fbeae2;--onacc:#3b1a12;--accT:#9c452c;color-scheme:light}
+:root[data-look="night"]{--bg:#1b232e;--bg2:#2b3644;--card:#26303d;--ink:#fbeee6;--mute:#cdbdb3;--line:#3d4959;--acc:#eeb3a0;--acc2:#37404d;--onacc:#2a1a14;--accT:#f2b8a5;color-scheme:dark}
+/* цвета — настоящие цвета для браузера: смена палитры и ночи проходит плавно */
+@property --bg{syntax:"<color>";inherits:true;initial-value:#fbe7dd}
+@property --bg2{syntax:"<color>";inherits:true;initial-value:#f9d9cd}
+@property --card{syntax:"<color>";inherits:true;initial-value:#fffaf5}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#3d2420}
+@property --mute{syntax:"<color>";inherits:true;initial-value:#76463a}
+@property --line{syntax:"<color>";inherits:true;initial-value:#f0d6c8}
+@property --acc{syntax:"<color>";inherits:true;initial-value:#f3ad99}
+@property --acc2{syntax:"<color>";inherits:true;initial-value:#fdebe2}
+@property --onacc{syntax:"<color>";inherits:true;initial-value:#3d1810}
+@property --accT{syntax:"<color>";inherits:true;initial-value:#a03f2b}
+:root.ready{transition:--bg .45s ease,--bg2 .45s ease,--card .45s ease,--ink .45s ease,--mute .45s ease,--line .45s ease,--acc .45s ease,--acc2 .45s ease,--onacc .45s ease,--accT .45s ease}
+:root{--hfont:"ZCOOL KuaiLe";--hscale:1;--kc:1;--ease:cubic-bezier(.45,0,.15,1);--lift:0 1px 2px rgb(70 35 20/.07),0 10px 30px -12px rgb(70 35 20/.22)}
+:root[data-look="night"]{--lift:0 0 0 1px var(--line),0 1px 2px rgb(0 0 0/.25),0 14px 34px -14px rgb(0 0 0/.6)}
 :root[data-hf="brush"]{--hfont:"Ma Shan Zheng";--hscale:1.1}
 :root[data-hf="song"]{--hfont:"Noto Serif SC";--hscale:.95}
-#app{display:contents}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden}
 body{background:linear-gradient(172deg,var(--bg),var(--bg2)) fixed;color:var(--ink);font:15px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .hz{font-family:var(--hfont),"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
-#ctrl{display:flex;flex-direction:column;gap:8px;padding:10px 12px 8px;flex:none}
-.top{display:flex;align-items:center;gap:6px}
-.top h1{margin:0;font-size:17px;flex:1;white-space:nowrap}
-.icon{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;min-width:32px;height:30px;padding:0 7px;cursor:pointer;font:inherit;font-size:14px}
-.icon .kf{font-size:calc(17px*var(--hscale))}
-.icon.on{background:var(--acc);border-color:var(--accT);box-shadow:inset 0 0 0 1px var(--accT);color:var(--onacc)}
-.zoom{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink)}
-.zoom b{font-weight:600;color:var(--ink)}
-.zoom input{flex:1;accent-color:var(--accT);height:22px;cursor:pointer}
-#toast{position:fixed;left:50%;top:48px;transform:translateX(-50%);background:var(--ink);color:var(--card);border-radius:8px;padding:5px 12px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:10;white-space:nowrap}
-#toast.on{opacity:.92}
-.books{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.books button{border:2px solid var(--acc);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 4px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
-.books button small{display:block;font-size:11px;font-weight:400;color:var(--mute)}
-.books button.on{background:var(--acc);border-color:var(--accT);color:var(--onacc)}
-.books button.on small{color:var(--onacc)}
-.lessons{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.lessons button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 0;font:inherit;font-size:15px;cursor:pointer}
-.lessons button.on{background:var(--acc);border-color:var(--accT);box-shadow:inset 0 0 0 1px var(--accT);color:var(--onacc);font-weight:700}
-.topic{font-size:13px;color:var(--ink);text-align:center;min-height:18px}
-.card{flex:1 1 0;min-height:0;margin:0 12px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;overflow:hidden;touch-action:pan-y}
-.ci{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:34px 52px 16px;overflow:hidden}
-.card .cnt{position:absolute;top:10px;left:0;right:0;font-size:13px;color:var(--mute)}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:64px;border:0;border-radius:10px;background:var(--acc2);color:var(--accT);font-size:28px;line-height:1;cursor:pointer}
-@media (hover:hover){.arrow:hover{background:var(--acc);color:var(--onacc)}}
-.arrow.l{left:6px}.arrow.r{right:6px}
-.flip{position:absolute;left:50%;top:-60px;transform:translateX(-50%);z-index:2;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;padding:4px 12px;white-space:nowrap}
-.flip:focus{top:4px}
-.big{font-size:calc(54px*var(--hscale)*var(--z));line-height:1.2}
-.py{font-size:calc(19px*var(--z));color:var(--mute);margin-top:2px}
-.say{border:0;background:none;cursor:pointer;font-size:calc(20px*var(--z));padding:0 4px;vertical-align:middle;font-family:system-ui}
-.lbl{font-size:calc(11px*var(--z));color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-top:14px}
-.tr{font-size:calc(20px*var(--z));font-weight:600;color:var(--accT)}
-.exs{font-size:calc(21px*var(--hscale)*var(--z))}
-.expy{font-size:calc(14px*var(--z));color:var(--mute)}
-.exru{font-size:calc(14px*var(--z))}
-.rate{display:flex;gap:10px;justify-content:center;margin-top:16px}
-.rate button{border:2px solid var(--line);background:var(--card);border-radius:50%;width:calc(46px*var(--z));height:calc(46px*var(--z));font-size:calc(24px*var(--z));line-height:1;cursor:pointer;padding:0;transition:transform .12s}
-@media (hover:hover){.rate button:hover{transform:scale(1.12);border-color:var(--acc)}}
-.rate button.on{border-color:var(--accT);background:var(--acc2)}
+#app{flex:1 1 0;min-height:0;width:100%;max-width:var(--col,700px);margin:0 auto;display:flex;flex-direction:column}
+button{font:inherit;color:inherit}
+.ic{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fc{width:1.35em;height:1.35em;vertical-align:-.33em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* верх: название, кнопки, вкладки, уроки */
+#ctrl{flex:none;display:grid;grid-template:"h t" auto "b b" auto "l l" auto "p p" auto/1fr auto;gap:10px 8px;align-items:center;padding:12px 16px 8px}
+.top{display:contents}
+.top h1{grid-area:h;margin:0;font-size:17px;font-weight:600;white-space:nowrap}
+.tools{grid-area:t;display:flex;gap:0;margin-right:-6px}
+.icon{border:0;background:none;border-radius:11px;width:35px;height:40px;padding:0;display:grid;place-items:center;cursor:pointer;font-size:15px;transition:background-color .2s,transform .2s}
+.icon .kf{font-size:calc(19px*var(--hscale))}
+.icon.on{background:var(--acc);box-shadow:inset 0 0 0 1px var(--accT);color:var(--onacc)}
+.icon[aria-disabled=true]{opacity:.38;cursor:default}
+.icon:active,.arrow:active,.flip:active{transform:scale(.96)}
+.books,.lwrap{background:var(--card);border-radius:14px;padding:4px;box-shadow:var(--lift)}
+.books{grid-area:b;position:relative;display:grid;grid-template-columns:1fr 1fr}
+.books button,.books .ov span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:40px;border-radius:11px;font-size:15px;font-weight:600;line-height:1.25}
+.books button,.lessons button{border:0;background:none;padding:0;cursor:pointer;transition:background-color .2s}
+.books small{font-size:12px;font-weight:400;color:var(--mute)}
+.ov small{color:inherit}
+/* подложка вкладки: цветная копия строки, вырезанная по выбранному месту, — едет одним движением */
+.ov{position:absolute;inset:4px;display:grid;grid-template-columns:1fr 1fr;background:var(--acc);color:var(--onacc);pointer-events:none}
+.ready .ov{transition:clip-path .42s var(--ease)}
+.lwrap{grid-area:l;overflow:hidden}
+.lessons{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.lessons::-webkit-scrollbar{display:none}
+.lessons.ml{mask-image:linear-gradient(90deg,transparent,#000 20px)}
+.lessons.mr{mask-image:linear-gradient(270deg,transparent,#000 20px)}
+.lessons.ml.mr{mask-image:linear-gradient(90deg,transparent,#000 20px calc(100% - 20px),transparent)}
+.lrow,.lrow .ov{display:grid;grid-template-columns:repeat(15,minmax(0,1fr))}
+.lrow{position:relative;min-width:600px}
+.wide .lrow{min-width:0}
+.lrow .ov{inset:0}
+.lessons button,.lessons .ov span{height:36px;border-radius:11px;font-size:15px;display:grid;place-items:center}
+.lessons .ov span{font-weight:600}
+.books button:focus-visible,.lessons button:focus-visible{position:relative;z-index:1;outline-offset:-3px}
+.books button.on:focus-visible,.books button.on:focus-visible small,.lessons button.on:focus-visible{color:var(--onacc)}
+.topic{grid-area:p;font-size:13px;color:var(--mute);text-align:center;min-height:19px}
+.wide #ctrl{grid-template:"h b t" auto "l l l" auto "p p p" auto/1fr 200px 1fr;padding-top:16px}
+.wide .tools{justify-self:end}.wide .icon{width:38px}
+/* карточка: две стороны */
+.card{flex:1 1 0;min-height:0;margin:0 calc(16px*var(--kc));position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y;perspective:1600px}
+.turn{position:absolute;inset:0;transform-style:preserve-3d}
+.ready .turn.go{transition:transform .5s cubic-bezier(.3,.05,.15,1)}
+.turn.open{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--card);border-radius:calc(22px*var(--kc));box-shadow:var(--lift);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:calc(14px*var(--kc)) calc(18px*var(--kc)) calc(18px*var(--kc))}
+.face.b{transform:rotateY(180deg)}
+/* в покое — обычная плоская карточка: объёмный слой чуть размывает буквы */
+.turn.flat,.ready .turn.flat{transform:none;transform-style:flat;transition:none}.flat .face{transform:none;backface-visibility:visible;-webkit-backface-visibility:visible}.flat .face[inert]{visibility:hidden}
+.cnt{flex:none;text-align:center;font-size:calc(13px*var(--kc));color:var(--mute)}
+.ci{flex:1 1 0;min-height:0;display:flex;overflow:hidden}
+.in{margin:auto;max-width:100%;text-align:center;text-wrap:balance;--f:1}
+.big{font-size:calc(54px*var(--hscale)*var(--f));line-height:1.2;white-space:nowrap;padding-left:calc(38px*var(--f))}
+.f .big{font-size:calc(116px*var(--hscale)*var(--f))}
+.py{font-size:calc(20px*var(--f));color:var(--mute)}
+.f .py{font-size:calc(24px*var(--f))}
+.say{border:0;background:none;color:var(--accT);cursor:pointer;padding:calc(7px*var(--f));margin-left:calc(2px*var(--f));border-radius:50%;vertical-align:middle;line-height:0;transition:background-color .2s}
+.say .ic{width:calc(22px*var(--f));height:calc(22px*var(--f))}
+.nb{white-space:nowrap}.nb .say{margin-left:-.15em}
+.tr{font-size:calc(20px*var(--f));font-weight:600;line-height:1.3;color:var(--accT);margin-top:calc(10px*var(--f))}
+.ex{margin-top:calc(16px*var(--f));padding-top:calc(12px*var(--f));border-top:1px solid var(--line)}
+.exs{font-size:calc(24px*var(--hscale)*var(--f));line-height:1.35}
+.expy,.exru{font-size:calc(15px*var(--f))}
+.expy{color:var(--mute)}
+.rate{flex:none;display:flex;gap:calc(14px*var(--kc));justify-content:center;padding-top:calc(8px*var(--kc))}
+.rate button{border:0;background:none;border-radius:50%;width:calc(50px*var(--kc));height:calc(50px*var(--kc));padding:calc(5px*var(--kc));cursor:pointer;transition:transform .2s,background-color .2s,box-shadow .2s}
+.rate .fc{width:100%;height:100%;display:block}
+.rate button.on{box-shadow:inset 0 0 0 2px var(--accT)}
+.rate button:active{transform:scale(.92)}
+/* низ: назад, главная кнопка, дальше */
+.bar{flex:none;display:flex;gap:10px;padding:12px 16px 4px}
+.arrow,.flip{border:0;border-radius:14px;height:48px;cursor:pointer;box-shadow:var(--lift);transition:background-color .2s,filter .2s,transform .2s}
+.arrow{width:58px;display:grid;place-items:center;background:var(--card);color:var(--accT)}
+.flip{flex:1;font-size:15px;font-weight:600;background:linear-gradient(rgb(255 255 255/.16),transparent 70%) var(--acc);color:var(--onacc);white-space:nowrap}
+@media (hover:hover){.icon:not(.on,[aria-disabled=true]):hover{background:var(--card)}.books button:not(.on):hover,.lessons button:not(.on):hover,.arrow:hover,.say:hover{background:var(--acc2)}.flip:hover{filter:brightness(1.04) saturate(1.08)}.rate button:hover{transform:translateY(-2px) scale(1.06)}}
+/* телефон лёжа: управление слева, карточка справа во всю высоту */
+#app.side{display:grid;grid-template:"c k" 1fr "b k" auto/calc(342px*var(--kc)) minmax(0,1fr)}.side .icon{width:33px}
+.side #ctrl{grid-area:c;align-self:start;padding-right:4px}.side .card{grid-area:k;margin-top:12px;margin-bottom:4px}.side .bar{grid-area:b;padding-right:4px}
+@media (prefers-reduced-motion:reduce){:root.ready,.ready .ov,.ready .turn.go,button{transition:none!important}}
+#toast{position:fixed;left:50%;top:48px;transform:translateX(-50%);background:var(--ink);color:var(--card);border-radius:11px;padding:7px 14px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:10;white-space:nowrap}
+#toast.on{opacity:1}
 #foot{flex:none;text-align:center;line-height:24px}
-#foot a{display:inline-block;padding:0 10px;font-size:12px;color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
-#topic a{color:var(--ink);font-size:12px}
+#foot a{display:inline-block;padding:0 10px;font-size:12px;color:var(--mute);text-decoration-thickness:1px;text-underline-offset:3px}
+#topic a{color:inherit;text-underline-offset:3px}
 #saver{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7vmin;cursor:pointer;user-select:none;
   background:linear-gradient(130deg,var(--bg),var(--acc2),var(--bg2),var(--card),var(--bg));background-size:400% 400%;animation:flow 30s ease-in-out infinite}
 #saver.on{display:flex}
@@ -79,24 +133,24 @@ body{background:linear-gradient(172deg,var(--bg),var(--bg2)) fixed;color:var(--i
 .svtr{margin-top:2vh;font-size:min(5.5vw,6vh);font-weight:600;color:var(--ink)}
 #svbar{position:absolute;left:0;bottom:0;height:3px;background:var(--acc);opacity:.6;width:0}
 #svbar.run{width:100%;transition:width 15s linear}
-#svx{position:absolute;top:calc(6px + env(safe-area-inset-top));right:8px;border:0;background:none;color:var(--ink);opacity:.8;font-size:16px;cursor:pointer}
-#nv{position:fixed;left:12px;right:12px;bottom:12px;background:var(--card);border:1px solid var(--acc);border-radius:10px;padding:10px 12px;box-shadow:0 4px 18px rgba(0,0,0,.2);font-size:13px;z-index:9}
-#nv button{float:right;margin-top:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer}
+#svx{position:absolute;top:calc(6px + env(safe-area-inset-top));right:8px;border:0;background:none;color:var(--ink);opacity:.8;padding:10px;cursor:pointer}
+#nv{position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 8px 40px rgba(0,0,0,.28);font-size:13px;z-index:9}
+#nv button{float:right;margin-top:8px;border:0;background:var(--acc);color:var(--onacc);border-radius:11px;padding:8px 16px;cursor:pointer}
 </style>
 </head>
 <body>
 <main id="app">
 <div id="ctrl">
-<div class="top"><h1>Карточки <span class="hz" lang="zh-CN">汉语</span></h1><button class="icon" id="pyBtn" aria-label="pīn — пиньинь на лицевой стороне" title="Пиньинь на лицевой стороне" onclick="togglePy()">pīn</button><button class="icon" id="kfBtn" aria-label="Сменить шрифт иероглифов" title="Шрифт иероглифов" onclick="nextFont()"><span class="kf hz">字</span></button><button class="icon" id="lookBtn" aria-label="Сменить цвета" title="Цвета" onclick="nextLook()">🎨</button><button class="icon" id="sleepBtn" aria-label="Дрёма: слова сменяются сами" title="Дрёма: слова сменяются сами каждые 15 секунд (включается и сама, если 3 минуты ничего не трогать)" onclick="startSaver(event)">☾</button></div><div id="toast" role="status"></div>
-<div class="zoom" title="Размер букв на карточке"><b style="font-size:12px">A</b><input type="range" id="zr" aria-label="Размер букв на карточке" min="0.8" max="2" step="0.1" oninput="setZoom(this.value)"><b style="font-size:20px">A</b></div>
-<div class="books"><button id="bA" onclick="setBook(1)">HSK 1<small>уроки 1–15</small></button><button id="bC" onclick="setBook(3)">Все<small>вперемешку</small></button></div>
-<div class="lessons" id="lessons"></div>
+<div class="top"><h1>Карточки <span class="hz" lang="zh-CN">汉语</span></h1><div class="tools"><button class="icon" id="pyBtn" aria-label="pīn — пиньинь на лицевой стороне" title="Пиньинь на лицевой стороне" onclick="togglePy()">pīn</button><button class="icon" id="kfBtn" aria-label="Сменить шрифт иероглифов" title="Шрифт иероглифов" onclick="nextFont()"><span class="kf hz">字</span></button><button class="icon" id="zm" aria-label="Буквы на карточке мельче" title="Буквы мельче" onclick="stepZoom(-.1)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5 8.5 7h.6l4.5 10.5M5.6 14h6.4M16.5 12h4.5"/></svg></button><button class="icon" id="zp" aria-label="Буквы на карточке крупнее" title="Буквы крупнее" onclick="stepZoom(.1)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5 8.3 5.5h.8l5.8 14M4.6 14.8h8.2M16 12h6M19 9v6"/></svg></button><button class="icon" id="lookBtn" aria-label="Сменить цвета" title="Цвета" onclick="nextLook()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 2-.9 2-1.9 0-1.3-1-1.6-1-2.7 0-.9.7-1.6 1.7-1.6h2.1a3.7 3.7 0 0 0 3.7-3.7C20.5 6.7 16.7 3.5 12 3.5Z"/><circle cx="7.6" cy="12" r=".9"/><circle cx="9.7" cy="8" r=".9"/><circle cx="14.3" cy="7.7" r=".9"/></svg></button><button class="icon" id="sleepBtn" aria-label="Дрёма: слова сменяются сами" title="Дрёма: слова сменяются сами каждые 15 секунд (включается и сама, если 3 минуты ничего не трогать)" onclick="startSaver(event)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.8 14.2A8 8 0 0 1 9.8 4.2a8 8 0 1 0 10 10Z"/></svg></button></div></div><div id="toast" role="status"></div>
+<div class="books"><button id="bA" onclick="setBook(1)">HSK 1<small>уроки 1–15</small></button><button id="bC" onclick="setBook(3)">Все<small>вперемешку</small></button><div class="ov" id="bOv" aria-hidden="true"><span>HSK 1<small>уроки 1–15</small></span><span>Все<small>вперемешку</small></span></div></div>
+<div class="lwrap" id="lwrap"><div class="lessons" id="lessons"></div></div>
 <div class="topic" id="topic"></div>
 </div>
-<div class="card" id="card" onclick="flip()"></div>
+<div class="card" id="card" onclick="tap()"><div class="turn" id="turn"><div class="face f" id="fF"></div><div class="face b" id="fB"></div></div></div>
+<div class="bar" id="bar"><button class="arrow l" title="Предыдущее слово" aria-label="Предыдущее слово" onclick="move(-1,event)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button><button class="flip" id="flipBtn" aria-expanded="false" onclick="swiped=false;flip()">Показать перевод</button><button class="arrow r" title="Следующее слово" aria-label="Следующее слово" onclick="move(1,event)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button></div>
 </main>
 <footer id="foot"><a href="privacy.html">Какие данные собирает сайт</a></footer>
-<div id="saver" onclick="stopSaver()"><button id="svx" title="Выйти" aria-label="Выйти из дрёмы">✕</button><div id="sv"></div><div id="svbar"></div></div>
+<div id="saver" onclick="stopSaver()"><button id="svx" title="Выйти" aria-label="Выйти из дрёмы"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="sv"></div><div id="svbar"></div></div>
 <script src="cards.js?v=1c81f14f"></script>
 <script>
 // шрифты иероглифов (Google Fonts, OFL) — только нужные знаки
@@ -105,8 +159,14 @@ body{background:linear-gradient(172deg,var(--bg),var(--bg2)) fixed;color:var(--i
   l.onload=()=>["ZCOOL KuaiLe","Ma Shan Zheng","Noto Serif SC"].forEach(f=>document.fonts.load(`40px "${f}"`,"汉字你好").catch(()=>{}));  // все три сразу — переключение без задержки
   document.head.appendChild(l)})();
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// свои рисунки: динамик и три лица (3 — знаю, 2 — так себе, 1 — не знаю)
+const ICON_SAY='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.3l4.7 4v-13l-4.7 4zM15.5 9.3a4 4 0 0 1 0 5.4M18 6.7a7.6 7.6 0 0 1 0 10.6"/></svg>';
+const FACE={3:["#c4e3cf",'<path d="M7.8 13.3h8.4c-.3 2.6-2 4.2-4.2 4.2s-3.9-1.6-4.2-4.2Z" fill="#3b2a26"/><path d="M7.5 9.9c.5-1 1.8-1 2.3 0M14.2 9.9c.5-1 1.8-1 2.3 0"/>'],
+  2:["#f8e3ab",'<path d="M8.3 14.5c2.1 1.7 5.3 1.7 7.4 0"/><path d="M8.8 9.3v.8M15.2 9.3v.8" stroke-width="2"/>'],
+  1:["#f3c3b8",'<path d="M8.8 16.3c1.8-1.7 4.6-1.7 6.4 0"/><path d="M8.8 10.6v.7M15.2 10.6v.7" stroke-width="2"/><path d="m6.9 8.6 2.5-1.2M17.1 8.6l-2.5-1.2"/>']};
+const face=(k,t)=>`<svg class="fc" viewBox="0 0 24 24" ${t?`role="img" aria-label="${t}"`:'aria-hidden="true"'} fill="none" stroke="#3b2a26" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="11" fill="${FACE[k][0]}" stroke="none"/>${FACE[k][1]}</svg>`;
 let W=Object.assign({book:1,lesson:1,i:0},LS.get("hc_state",{}));
 if(W.book!==1&&W.book!==3)W.book=1;
 if(!Number.isInteger(W.lesson)||W.lesson<1||W.lesson>LESSONS.length||!VOCAB[W.lesson])W.lesson=1;   // урок только 1–15
@@ -123,12 +183,12 @@ function wpick(recent){let tot=0;const ws=ALL.map((x,i)=>{const w=recent.include
   let r=Math.random()*tot;for(let i=0;i<ws.length;i++){r-=ws[i];if(r<0)return i}return 0}
 function nextAll(){ if(hpos<hist.length-1){hpos++;return} hist.push(wpick(hist.slice(-8))); if(hist.length>200){hist.shift()} hpos=hist.length-1 }
 function rate(n,ev){ev.stopPropagation();const x=ALL[hist[hpos]];RATE[x.id]=n;LS.set("hc_rate",RATE);
-  toast(["","😟 Будет чаще","🙂 Иногда","😄 Будет реже"][n]);open=false;nextAll();draw()}
+  toast(face(n)+["","&ensp;Будет чаще","&ensp;Иногда","&ensp;Будет реже"][n]);open=false;nextAll();draw();slide(1)}
 function resetRates(ev){ev.preventDefault();ev.stopPropagation();const a=ev.target;   // confirm() в окне ссылки запрещён — подтверждение вторым нажатием
   if(!a.dataset.sure){a.dataset.sure=1;a.textContent="точно сбросить?";setTimeout(()=>{if(a.isConnected){delete a.dataset.sure;a.textContent="сбросить"}},3000);return}
   RATE={};LS.set("hc_rate",RATE);toast("Оценки сброшены");draw()}
 function statsLine(){const c=[0,0,0,0];ALL.forEach(x=>c[RATE[x.id]||0]++);
-  return `😄 ${c[3]} · 🙂 ${c[2]} · 😟 ${c[1]} · новых ${c[0]} <a href="#" title="Сбросить оценки" onclick="resetRates(event)">сбросить</a>`}
+  return `${face(3,"Знаю:")} ${c[3]}&ensp;${face(2,"Так себе:")} ${c[2]}&ensp;${face(1,"Не знаю:")} ${c[1]}&ensp;новых ${c[0]}&ensp;<a href="#" title="Сбросить оценки" onclick="resetRates(event)">сбросить</a>`}
 
 // ---------- звук: голос самого браузера (как у корейских карточек), только путунхуа zh-CN ----------
 // Порядок: Edge «晓晓 Online (Natural)» → другие Natural zh-CN → Google 普通话 (Chrome, Android) → любой zh-CN (iPhone: Tingting/Lili).
@@ -146,80 +206,107 @@ function say(t,n,ev){
   if(!("speechSynthesis" in window)){noVoiceHint();return}
   loadVoices();if(!zhVoice){noVoiceHint();return}
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.voice=zhVoice;u.rate=t.length>2?.85:.75;speechSynthesis.speak(u)}
-const sayBtn=(t,n)=>`<button class="say" title="Послушать" aria-label="Послушать: ${esc(t)}" onclick="say(${esc(JSON.stringify(t))},${n},event)">🔊</button>`;
+const sayBtn=(t,n)=>`<button class="say" title="Послушать" aria-label="Послушать: ${esc(t)}" onclick="say(${esc(JSON.stringify(t))},${n},event)">${ICON_SAY}</button>`;
+// динамик держится за последние знаки фразы — не остаётся один на новой строке
+const withSay=(t,n)=>{const c=[...t],k=Math.max(0,c.length-2);return esc(c.slice(0,k).join(""))+`<span class="nb">${esc(c.slice(k).join(""))}${sayBtn(t,n)}</span>`};
 
 function setBook(b){if(W.book===b)return;W.book=b;if(b===3&&hpos<0)nextAll();open=false;save();draw()}
 function setLesson(n){W.lesson=n;W.i=0;open=false;save();draw()}
-function move(d,ev){if(ev)ev.stopPropagation();if(W.book===3){if(d>0)nextAll();else if(hpos>0)hpos--;open=false;drawCard();return}const n=VOCAB[W.lesson].length;W.i=(W.i+d+n)%n;open=false;save();drawCard()}
-function flip(){if(swiped){swiped=false;return}open=!open;drawCard()}
-function togglePy(){showPy=!showPy;LS.set("hc_py",showPy);$("#pyBtn").classList.toggle("on",showPy);toast(showPy?"Пиньинь виден сразу":"Пиньинь — после переворота");drawCard()}
+function move(d,ev){if(ev)ev.stopPropagation();if(W.book===3){if(d>0)nextAll();else if(hpos>0)hpos--;open=false;drawCard();slide(d);return}const n=VOCAB[W.lesson].length;W.i=(W.i+d+n)%n;open=false;save();drawCard();slide(d)}
+let flipT=0;
+function tap(){if(W.book===3&&open&&performance.now()-flipT<250)return;flip()}   // «Все»: нажатие на оценку, пока карточка ещё переворачивается, не закрывает её
+function flip(){if(swiped){swiped=false;return}flipT=performance.now();open=!open;const back=keepFocus($("#card"));turn(true);back()}
+function pyMark(){$("#pyBtn").classList.toggle("on",showPy);$("#pyBtn").setAttribute("aria-pressed",!!showPy)}
+function togglePy(){showPy=!showPy;LS.set("hc_py",showPy);pyMark();toast(showPy?"Пиньинь виден сразу":"Пиньинь — после переворота");drawCard()}
 function draw(){
   [["#bA",1],["#bC",3]].forEach(([s,b])=>{$(s).classList.toggle("on",W.book===b);$(s).setAttribute("aria-pressed",W.book===b)});
-  if(W.book===3){$("#lessons").style.display="none";$("#topic").innerHTML=`Все слова · ${ALL.length} · `+statsLine();if(hpos<0)nextAll();drawCard();return}
-  $("#lessons").style.display="";
-  const back=keepFocus($("#lessons"));
-  $("#lessons").innerHTML=LESSONS.map(L=>`<button class="${L.n===W.lesson?"on":""}" title="${esc(L.ru)}" aria-label="Урок ${L.n}: ${esc(L.ru)}" aria-pressed="${L.n===W.lesson}" onclick="setLesson(${L.n})">${L.n}</button>`).join("");
-  back();
+  seg($("#bOv"),W.book===3?1:0,2);
+  if(W.book===3){$("#lwrap").style.display="none";$("#topic").innerHTML=statsLine();if(hpos<0)nextAll();drawCard();return}
+  $("#lwrap").style.display="";
+  const box=$("#lessons");
+  if(!box.firstChild)box.innerHTML=`<div class="lrow">${LESSONS.map(L=>`<button title="${esc(L.ru)}" aria-label="Урок ${L.n}: ${esc(L.ru)}" onclick="setLesson(${L.n})">${L.n}</button>`).join("")}<div class="ov" aria-hidden="true">${LESSONS.map(L=>`<span>${L.n}</span>`).join("")}</div></div>`;
+  box.querySelectorAll("button").forEach((b,i)=>{b.classList.toggle("on",i+1===W.lesson);b.setAttribute("aria-pressed",i+1===W.lesson)});
+  seg(box.querySelector(".ov"),W.lesson-1,LESSONS.length);
   const L=LESSONS[W.lesson-1]; $("#topic").innerHTML=`Урок ${W.lesson} · ${esc(L.ru)}`;
-  drawCard();
+  drawCard(); showLesson(true);
 }
+// подложка вкладки: вырез по месту i из n
+function seg(ov,i,n){ov.style.clipPath=`inset(0 ${100-(i+1)*100/n}% 0 ${i*100/n}% round 11px)`}
+// выбранный урок — в середину строки; у края, за которым есть ещё уроки, строка тает
+function showLesson(smooth){const box=$("#lessons"),b=box.querySelector("button.on");if(!b)return;
+  box.scrollTo({left:b.offsetLeft+b.offsetWidth/2-box.clientWidth/2,behavior:smooth&&READY()&&!CALM.matches?"smooth":"instant"});edges()}
+function edges(){const b=$("#lessons");b.classList.toggle("ml",b.scrollLeft>2);b.classList.toggle("mr",b.scrollLeft+b.clientWidth<b.scrollWidth-2)}
+$("#lessons").addEventListener("scroll",edges,{passive:true});
+$("#lessons").addEventListener("wheel",e=>{const b=$("#lessons");if(b.scrollWidth>b.clientWidth&&!e.deltaX){b.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const CALM=matchMedia("(prefers-reduced-motion:reduce)"), READY=()=>document.documentElement.classList.contains("ready");
 // ---------- масштаб под окно: кнопки уступают первыми, карточка забирает место ----------
-let KW=1;
 function fit(){
-  const s0=Math.min(innerWidth/400,innerHeight/620);
-  const kc=Math.max(.3,s0<1?Math.pow(s0,1.6):Math.pow(s0,.5));
-  $("#ctrl").style.zoom=kc; const card=$("#card"); card.style.margin=`0 ${12*kc}px 0`; $("#foot").style.zoom=Math.min(1.2,Math.max(1,kc));
-  const was=open; open=true; renderCard();               // размер — по перевёрнутой карточке, чтобы переворот не вылезал
-  const fits=z=>{const c=card.querySelector(".ci");c.style.zoom=z;return c.scrollHeight<=c.clientHeight+1&&c.scrollWidth<=c.clientWidth+1};
-  let lo=.15,hi=Math.max(2,s0);
-  if(fits(hi))lo=hi; else for(let n=0;n<9;n++){const m=(lo+hi)/2; if(fits(m))lo=m; else hi=m}
-  KW=lo; open=was; renderCard();
+  const w=innerWidth,h=innerHeight,side=h<=480&&w>=600&&w>h*1.4, root=document.documentElement.style;
+  const s0=side?Math.min(w/660,h/340):Math.min(w/360,h/560), kc=Math.max(.3,s0<1?Math.pow(s0,1.3):Math.min(1.35,Math.sqrt(s0)));
+  const col=side?1000:700*kc, app=$("#app");
+  app.classList.toggle("side",side);app.classList.toggle("wide",!side&&Math.min(w,col)/kc>=680);
+  root.setProperty("--kc",kc);root.setProperty("--col",col+"px");
+  $("#ctrl").style.zoom=kc;$("#bar").style.zoom=kc;$("#foot").style.zoom=Math.min(1.2,Math.max(1,kc));
+  renderCard();
+  const z=LS_Z; $$("#card .in").forEach(el=>{               // размер букв: выбранный пользователем, но не больше, чем помещается на этой стороне
+    const box=el.parentNode, fits=f=>{el.style.setProperty("--f",f);return el.offsetHeight<=box.clientHeight&&el.scrollWidth<=box.clientWidth};
+    const want=z*Math.min(2,Math.max(.3,Math.min(box.clientWidth/300,box.clientHeight/290)));
+    if(fits(want))return; let lo=.15,hi=want;
+    for(let n=0;n<9;n++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m} fits(lo)});
+  $("#toast").style.top=$("#card").getBoundingClientRect().top+8+"px";
 }
-addEventListener("resize",fit);
+addEventListener("resize",()=>{fit();showLesson()});
 function drawCard(){fit()}
 function cur(){if(W.book===3){if(hpos<0)nextAll();const x=ALL[hist[hpos]];return {v:x.v,n:x.l,id:x.id}}const list=VOCAB[W.lesson]||VOCAB[W.lesson=1];if(!(W.i>=0&&W.i<list.length))W.i=0;return {v:list[W.i],n:W.lesson}}
 // карточка рисуется заново при каждом нажатии — вернуть фокус на ту же кнопку (клавиатура, чтение с экрана)
-function keepFocus(box){const a=document.activeElement,k=box.contains(a)&&(a.getAttribute("onclick")||"").slice(0,24);
-  return()=>{if(k)[...box.querySelectorAll("button,a")].find(b=>(b.getAttribute("onclick")||"").startsWith(k))?.focus()}}
+function keepFocus(box){const a=document.activeElement,k=box.contains(a)&&(a.getAttribute("onclick")||"").replace(/^say\(.*/,"say(").slice(0,24);
+  return()=>{if(k)[...box.querySelectorAll("button,a")].find(b=>!b.closest("[inert]")&&(b.getAttribute("onclick")||"").startsWith(k))?.focus()}}
 function renderCard(){
   const {v,n,id}=cur(); let cnt,extra="";
   if(W.book===3){const r=RATE[id]||0;cnt=`урок ${n}`;
-    extra=`<div class="rate">${[[3,"😄","Знаю хорошо — показывать реже"],[2,"🙂","Знаю так себе"],[1,"😟","Не знаю — показывать чаще"]].map(([k,e,t])=>`<button class="${r===k?"on":""}" title="${t}" aria-label="${t}" aria-pressed="${r===k}" onclick="rate(${k},event)">${e}</button>`).join("")}</div>`}
+    extra=`<div class="rate">${[[3,"Знаю хорошо — показывать реже"],[2,"Знаю так себе"],[1,"Не знаю — показывать чаще"]].map(([k,t])=>`<button class="${r===k?"on":""}" title="${t}" aria-label="${t}" aria-pressed="${r===k}" onclick="rate(${k},event)">${face(k)}</button>`).join("")}</div>`}
   else cnt=`${W.i+1} из ${VOCAB[W.lesson].length}`;
   const back=keepFocus($("#card"));
-  $("#card").innerHTML=`<div class="ci" style="zoom:${KW}"><div class="cnt">${cnt}</div>
-   <button class="arrow l" title="Предыдущее слово" aria-label="Предыдущее слово" onclick="move(-1,event)">‹</button>
-   <button class="arrow r" title="Следующее слово" aria-label="Следующее слово" onclick="move(1,event)">›</button>
-   <button class="flip" aria-expanded="${open}" onclick="event.stopPropagation();flip()">${open?"Скрыть перевод":"Показать перевод"}</button>
-   <div class="big hz" lang="zh-CN">${esc(v[0])}${sayBtn(v[0],n)}</div>
-   ${open||showPy?`<div class="py">${esc(v[1])}</div>`:""}
-   ${open?`<div class="lbl">перевод</div><div class="tr">${esc(v[2])}</div>
-     ${v[3]?`<div class="lbl">пример</div><div class="exs hz" lang="zh-CN">${esc(v[3])}${sayBtn(v[3],n)}</div><div class="expy">${esc(v[4])}</div><div class="exru">${esc(v[5])}</div>`:""}`
-   :""}${extra}</div>`;
-  back();
+  const side=body=>`<div class="cnt">${cnt}</div><div class="ci"><div class="in"><div class="big hz" lang="zh-CN">${esc(v[0])}${sayBtn(v[0],n)}</div>${body}</div></div>${extra}`;
+  const py=`<div class="py">${esc(v[1])}</div>`;
+  $("#fF").innerHTML=side(showPy?py:"");
+  $("#fB").innerHTML=side(`${py}<div class="tr"><span class="vh">перевод: </span>${esc(v[2])}</div>
+     ${v[3]?`<div class="ex"><div class="exs hz" lang="zh-CN">${withSay(v[3],n)}</div><div class="expy">${esc(v[4])}</div><div class="exru">${esc(v[5])}</div></div>`:""}`);
+  turn(false); back();
 }
+// показать нужную сторону: с поворотом (нажали на карточку) или сразу (листают)
+let turnT=0;
+function turn(live){const t=$("#turn"),c=t.classList;clearTimeout(turnT);live=live&&!CALM.matches;
+  if(live){if(c.contains("flat")){c.remove("flat","go");void t.offsetWidth}c.add("go");turnT=setTimeout(()=>c.add("flat"),540)}else{c.remove("go");c.add("flat")}
+  c.toggle("open",open);
+  $("#fF").toggleAttribute("inert",open);$("#fB").toggleAttribute("inert",!open);const b=$("#flipBtn");b.textContent=open?"Скрыть перевод":"Показать перевод";b.setAttribute("aria-expanded",open)}
+// листание: слово коротко въезжает с нужной стороны, следующее нажатие его не ждёт
+function slide(d){if(CALM.matches)return;$("#fF .in").animate([{opacity:0,transform:`translateX(${d*18}px)`},{opacity:1,transform:"none"}],{duration:200,easing:"cubic-bezier(.2,.7,.2,1)"})}
 // ---------- свайп влево/вправо на телефоне ----------
 let sx=0,sy=0,swiped=false;
 $("#card").addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;swiped=false},{passive:true});
 $("#card").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=true;move(dx<0?1:-1);setTimeout(()=>swiped=false,400)}},{passive:true});
 
-const LOOKS=[["peach","Персик","#df7b69"],["apricot","Абрикос","#d98a62"],["mint","Мята","#8fb5a8"],["night","Ночь","#1e2733"]];
+const LOOKS=[["peach","Персик","#fbe7dd"],["apricot","Абрикос","#fbeedd"],["mint","Мята","#e6f0ea"],["night","Ночь","#1b232e"]];
 const FONTS=[["round","Шрифт 1 · круглый"],["brush","Шрифт 2 · кисть"],["song","Шрифт 3 · классический"]];
-let tT=0;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),1400)}
+let tT=0;function toast(t){const e=$("#toast");e.innerHTML=t;e.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),1400)}
 function setLook(k,show){document.documentElement.setAttribute("data-look",k);LS.set("hc_look",k);const L=LOOKS.find(x=>x[0]===k);$("#lookBtn").title="Цвета: "+L[1]+" (нажмите, чтобы сменить)";
   document.querySelector('meta[name="theme-color"]').content=L[2];if(show)toast(L[1])}
-function setFont(k,show){document.documentElement.setAttribute("data-hf",k);LS.set("hc_font",k);const F=FONTS.find(x=>x[0]===k);$("#kfBtn").title=F[1]+" (нажмите, чтобы сменить)";if(show)toast(F[1]);if(typeof fit==="function")document.fonts.ready.then(fit)}
+function setFont(k,show){document.documentElement.setAttribute("data-hf",k);LS.set("hc_font",k);const F=FONTS.find(x=>x[0]===k);$("#kfBtn").title=F[1]+" (нажмите, чтобы сменить)";if(show)toast(F[1]);document.fonts.ready.then(fit)}
 function nextLook(){const i=LOOKS.findIndex(x=>x[0]===document.documentElement.getAttribute("data-look"));setLook(LOOKS[(i+1)%LOOKS.length][0],true)}
 function nextFont(){const i=FONTS.findIndex(x=>x[0]===document.documentElement.getAttribute("data-hf"));setFont(FONTS[(i+1)%FONTS.length][0],true)}
-function setZoom(v){v=Math.min(2,Math.max(.8,+v||1));document.documentElement.style.setProperty("--z",v);$("#zr").value=v;LS.set("hc_zoom",v);if(typeof fit==="function")fit()}
+let LS_Z=1;
+function setZoom(v){v=Math.round(Math.min(2,Math.max(.8,+v||1))*10)/10;LS_Z=v;LS.set("hc_zoom",v);$("#zm").setAttribute("aria-disabled",v<=.8);$("#zp").setAttribute("aria-disabled",v>=2);fit()}
+function stepZoom(d){setZoom(LS_Z+d);toast(`Буквы ${Math.round(LS_Z*100)} %`)}
 setZoom(LS.get("hc_zoom",1));
 setLook(LOOKS.some(x=>x[0]===LS.get("hc_look"))?LS.get("hc_look"):(matchMedia("(prefers-color-scheme: dark)").matches?"night":"peach"));
 setFont(FONTS.some(x=>x[0]===LS.get("hc_font"))?LS.get("hc_font"):"round");
-$("#pyBtn").classList.toggle("on",showPy);
-document.addEventListener("keydown",e=>{if(saverOn()){e.preventDefault();stopSaver();return}if(e.target.id==="zr")return;if(e.key==="ArrowRight")move(1);else if(e.key==="ArrowLeft")move(-1);else if(e.key===" "||e.key==="Enter"){if(e.target.closest("button,a,input"))return;e.preventDefault();flip()}
+pyMark();
+document.addEventListener("keydown",e=>{if(saverOn()){e.preventDefault();stopSaver();return}if(e.key==="ArrowRight")move(1);else if(e.key==="ArrowLeft")move(-1);else if(e.key===" "||e.key==="Enter"){if(e.target.closest("button,a,input"))return;e.preventDefault();flip()}
   else if(W.book===3&&["1","2","3"].includes(e.key)){const n={"1":3,"2":2,"3":1}[e.key];rate(n,{stopPropagation(){}})}});
 draw();
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add("ready")));   // до первого показа ничего не едет
 // ---------- «Дрёма»: слова сменяются сами (кнопка ☾ или 3 минуты без касаний) ----------
 const IDLE_MS=180000, STEP_MS=15000; let svT=0,idleT=0,svRecent=[];
 const saverOn=()=>$("#saver").classList.contains("on");
@@ -235,7 +322,7 @@ function stopSaver(){clearInterval(svT); $("#saver").classList.remove("on"); arm
 function armIdle(){clearTimeout(idleT); idleT=setTimeout(startSaver,IDLE_MS)}
 ["mousemove","mousedown","keydown","wheel","touchstart"].forEach(t=>addEventListener(t,()=>{if(!saverOn())armIdle()},{passive:true}));
 armIdle();
-document.fonts.ready.then(fit);
+document.fonts.ready.then(()=>{fit();showLesson()});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
