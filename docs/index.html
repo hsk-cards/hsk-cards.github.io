@@ -12,13 +12,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="HSK 1">
 <style>
-:root,:root[data-look="peach"]{--bg:#f4b8a0;--bg2:#df7b69;--card:#fff5ea;--ink:#3d2420;--mute:#76463a;--line:#f0cdb8;--acc:#e46f55;--acc2:#fde3d6;--onacc:#fff;color-scheme:light}
-:root[data-look="apricot"]{--bg:#f6c9a6;--bg2:#d98a62;--card:#fffaf0;--ink:#3a2418;--mute:#704b37;--line:#efd6bd;--acc:#d9744a;--acc2:#fbe6d2;--onacc:#fff;color-scheme:light}
-:root[data-look="mint"]{--bg:#cfe0d6;--bg2:#8fb5a8;--card:#fbf8f0;--ink:#1f3b36;--mute:#46655e;--line:#d3e2da;--acc:#e8866a;--acc2:#fbe3d9;--onacc:#fff;color-scheme:light}
-:root[data-look="night"]{--bg:#1e2733;--bg2:#34404e;--card:#26303d;--ink:#fde9dc;--mute:#d2bdb0;--line:#3a4656;--acc:#ff9a7d;--acc2:#3d3236;--onacc:#2a1a14;color-scheme:dark}
+:root,:root[data-look="peach"]{--bg:#f4b8a0;--bg2:#df7b69;--card:#fff5ea;--ink:#3d2420;--mute:#76463a;--line:#f0cdb8;--acc:#f4ab96;--acc2:#fde3d6;--onacc:#3d1810;--accT:#a8432e;color-scheme:light}
+:root[data-look="apricot"]{--bg:#f6c9a6;--bg2:#d98a62;--card:#fffaf0;--ink:#3a2418;--mute:#704b37;--line:#efd6bd;--acc:#f0b48f;--acc2:#fbe6d2;--onacc:#3a1c0e;--accT:#9f4a22;color-scheme:light}
+:root[data-look="mint"]{--bg:#cfe0d6;--bg2:#8fb5a8;--card:#fbf8f0;--ink:#1f3b36;--mute:#46655e;--line:#d3e2da;--acc:#f2b29d;--acc2:#fbe3d9;--onacc:#3b1a12;--accT:#a34a31;color-scheme:light}
+:root[data-look="night"]{--bg:#1e2733;--bg2:#34404e;--card:#26303d;--ink:#fde9dc;--mute:#d2bdb0;--line:#3a4656;--acc:#ff9a7d;--acc2:#3d3236;--onacc:#2a1a14;--accT:#ff9a7d;color-scheme:dark}
 :root{--hfont:"ZCOOL KuaiLe";--hscale:1;--z:1}
 :root[data-hf="brush"]{--hfont:"Ma Shan Zheng";--hscale:1.1}
 :root[data-hf="song"]{--hfont:"Noto Serif SC";--hscale:.95}
+#app{display:contents}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden}
 body{background:linear-gradient(172deg,var(--bg),var(--bg2)) fixed;color:var(--ink);font:15px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -28,40 +30,44 @@ body{background:linear-gradient(172deg,var(--bg),var(--bg2)) fixed;color:var(--i
 .top h1{margin:0;font-size:17px;flex:1;white-space:nowrap}
 .icon{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;min-width:32px;height:30px;padding:0 7px;cursor:pointer;font:inherit;font-size:14px}
 .icon .kf{font-size:calc(17px*var(--hscale))}
-.icon.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
-.zoom{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.icon.on{background:var(--acc);border-color:var(--accT);box-shadow:inset 0 0 0 1px var(--accT);color:var(--onacc)}
+.zoom{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink)}
 .zoom b{font-weight:600;color:var(--ink)}
-.zoom input{flex:1;accent-color:var(--acc);height:22px;cursor:pointer}
+.zoom input{flex:1;accent-color:var(--accT);height:22px;cursor:pointer}
 #toast{position:fixed;left:50%;top:48px;transform:translateX(-50%);background:var(--ink);color:var(--card);border-radius:8px;padding:5px 12px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:10;white-space:nowrap}
 #toast.on{opacity:.92}
 .books{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .books button{border:2px solid var(--acc);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 4px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
 .books button small{display:block;font-size:11px;font-weight:400;color:var(--mute)}
-.books button.on{background:var(--acc);color:var(--onacc)}
-.books button.on small{color:var(--onacc);opacity:.85}
+.books button.on{background:var(--acc);border-color:var(--accT);color:var(--onacc)}
+.books button.on small{color:var(--onacc)}
 .lessons{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .lessons button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 0;font:inherit;font-size:15px;cursor:pointer}
-.lessons button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:700}
-.topic{font-size:13px;color:var(--mute);text-align:center;min-height:18px}
+.lessons button.on{background:var(--acc);border-color:var(--accT);box-shadow:inset 0 0 0 1px var(--accT);color:var(--onacc);font-weight:700}
+.topic{font-size:13px;color:var(--ink);text-align:center;min-height:18px}
 .card{flex:1 1 0;min-height:0;margin:0 12px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;overflow:hidden;touch-action:pan-y}
 .ci{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:34px 52px 16px;overflow:hidden}
 .card .cnt{position:absolute;top:10px;left:0;right:0;font-size:13px;color:var(--mute)}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:64px;border:0;border-radius:10px;background:var(--acc2);color:var(--acc);font-size:28px;line-height:1;cursor:pointer}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:64px;border:0;border-radius:10px;background:var(--acc2);color:var(--accT);font-size:28px;line-height:1;cursor:pointer}
 @media (hover:hover){.arrow:hover{background:var(--acc);color:var(--onacc)}}
 .arrow.l{left:6px}.arrow.r{right:6px}
+.flip{position:absolute;left:50%;top:-60px;transform:translateX(-50%);z-index:2;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;padding:4px 12px;white-space:nowrap}
+.flip:focus{top:4px}
 .big{font-size:calc(54px*var(--hscale)*var(--z));line-height:1.2}
 .py{font-size:calc(19px*var(--z));color:var(--mute);margin-top:2px}
 .say{border:0;background:none;cursor:pointer;font-size:calc(20px*var(--z));padding:0 4px;vertical-align:middle;font-family:system-ui}
 .lbl{font-size:calc(11px*var(--z));color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-top:14px}
-.tr{font-size:calc(20px*var(--z));font-weight:600;color:var(--acc)}
+.tr{font-size:calc(20px*var(--z));font-weight:600;color:var(--accT)}
 .exs{font-size:calc(21px*var(--hscale)*var(--z))}
 .expy{font-size:calc(14px*var(--z));color:var(--mute)}
 .exru{font-size:calc(14px*var(--z))}
 .rate{display:flex;gap:10px;justify-content:center;margin-top:16px}
 .rate button{border:2px solid var(--line);background:var(--card);border-radius:50%;width:calc(46px*var(--z));height:calc(46px*var(--z));font-size:calc(24px*var(--z));line-height:1;cursor:pointer;padding:0;transition:transform .12s}
 @media (hover:hover){.rate button:hover{transform:scale(1.12);border-color:var(--acc)}}
-.rate button.on{border-color:var(--acc);background:var(--acc2)}
-#topic a{color:var(--mute);font-size:12px}
+.rate button.on{border-color:var(--accT);background:var(--acc2)}
+#foot{flex:none;text-align:center;line-height:24px}
+#foot a{display:inline-block;padding:0 10px;font-size:12px;color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+#topic a{color:var(--ink);font-size:12px}
 #saver{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7vmin;cursor:pointer;user-select:none;
   background:linear-gradient(130deg,var(--bg),var(--acc2),var(--bg2),var(--card),var(--bg));background-size:400% 400%;animation:flow 30s ease-in-out infinite}
 #saver.on{display:flex}
@@ -69,25 +75,28 @@ body{background:linear-gradient(172deg,var(--bg),var(--bg2)) fixed;color:var(--i
 #sv{transition:opacity .9s ease,transform .9s ease}
 #sv.out{opacity:0;transform:scale(.97)}
 .svhz{font-size:calc(min(18vw,20vh)*var(--hscale));line-height:1.2;color:var(--ink)}
-.svpy{font-size:min(6vw,6vh);color:var(--ink);opacity:.7}
-.svtr{margin-top:2vh;font-size:min(5.5vw,6vh);font-weight:600;color:var(--ink);opacity:.75}
+.svpy{font-size:min(6vw,6vh);color:var(--ink)}
+.svtr{margin-top:2vh;font-size:min(5.5vw,6vh);font-weight:600;color:var(--ink)}
 #svbar{position:absolute;left:0;bottom:0;height:3px;background:var(--acc);opacity:.6;width:0}
 #svbar.run{width:100%;transition:width 15s linear}
-#svx{position:absolute;top:calc(6px + env(safe-area-inset-top));right:8px;border:0;background:none;color:var(--ink);opacity:.35;font-size:16px;cursor:pointer}
+#svx{position:absolute;top:calc(6px + env(safe-area-inset-top));right:8px;border:0;background:none;color:var(--ink);opacity:.8;font-size:16px;cursor:pointer}
 #nv{position:fixed;left:12px;right:12px;bottom:12px;background:var(--card);border:1px solid var(--acc);border-radius:10px;padding:10px 12px;box-shadow:0 4px 18px rgba(0,0,0,.2);font-size:13px;z-index:9}
 #nv button{float:right;margin-top:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer}
 </style>
 </head>
 <body>
+<main id="app">
 <div id="ctrl">
-<div class="top"><h1>Карточки <span class="hz">汉语</span></h1><button class="icon" id="pyBtn" title="Пиньинь на лицевой стороне" onclick="togglePy()">pīn</button><button class="icon" id="kfBtn" title="Шрифт иероглифов" onclick="nextFont()"><span class="kf hz">字</span></button><button class="icon" id="lookBtn" title="Цвета" onclick="nextLook()">🎨</button><button class="icon" id="sleepBtn" title="Дрёма: слова сменяются сами каждые 15 секунд (включается и сама, если 3 минуты ничего не трогать)" onclick="startSaver(event)">☾</button></div><div id="toast"></div>
-<div class="zoom" title="Размер букв на карточке"><b style="font-size:12px">A</b><input type="range" id="zr" min="0.8" max="2" step="0.1" oninput="setZoom(this.value)"><b style="font-size:20px">A</b></div>
+<div class="top"><h1>Карточки <span class="hz" lang="zh-CN">汉语</span></h1><button class="icon" id="pyBtn" aria-label="pīn — пиньинь на лицевой стороне" title="Пиньинь на лицевой стороне" onclick="togglePy()">pīn</button><button class="icon" id="kfBtn" aria-label="Сменить шрифт иероглифов" title="Шрифт иероглифов" onclick="nextFont()"><span class="kf hz">字</span></button><button class="icon" id="lookBtn" aria-label="Сменить цвета" title="Цвета" onclick="nextLook()">🎨</button><button class="icon" id="sleepBtn" aria-label="Дрёма: слова сменяются сами" title="Дрёма: слова сменяются сами каждые 15 секунд (включается и сама, если 3 минуты ничего не трогать)" onclick="startSaver(event)">☾</button></div><div id="toast" role="status"></div>
+<div class="zoom" title="Размер букв на карточке"><b style="font-size:12px">A</b><input type="range" id="zr" aria-label="Размер букв на карточке" min="0.8" max="2" step="0.1" oninput="setZoom(this.value)"><b style="font-size:20px">A</b></div>
 <div class="books"><button id="bA" onclick="setBook(1)">HSK 1<small>уроки 1–15</small></button><button id="bC" onclick="setBook(3)">Все<small>вперемешку</small></button></div>
 <div class="lessons" id="lessons"></div>
 <div class="topic" id="topic"></div>
 </div>
 <div class="card" id="card" onclick="flip()"></div>
-<div id="saver" onclick="stopSaver()"><button id="svx" title="Выйти">✕</button><div id="sv"></div><div id="svbar"></div></div>
+</main>
+<footer id="foot"><a href="privacy.html">Какие данные собирает сайт</a></footer>
+<div id="saver" onclick="stopSaver()"><button id="svx" title="Выйти" aria-label="Выйти из дрёмы">✕</button><div id="sv"></div><div id="svbar"></div></div>
 <script src="cards.js?v=1c81f14f"></script>
 <script>
 // шрифты иероглифов (Google Fonts, OFL) — только нужные знаки
@@ -137,7 +146,7 @@ function say(t,n,ev){
   if(!("speechSynthesis" in window)){noVoiceHint();return}
   loadVoices();if(!zhVoice){noVoiceHint();return}
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.voice=zhVoice;u.rate=t.length>2?.85:.75;speechSynthesis.speak(u)}
-const sayBtn=(t,n)=>`<button class="say" title="Послушать" onclick="say(${esc(JSON.stringify(t))},${n},event)">🔊</button>`;
+const sayBtn=(t,n)=>`<button class="say" title="Послушать" aria-label="Послушать: ${esc(t)}" onclick="say(${esc(JSON.stringify(t))},${n},event)">🔊</button>`;
 
 function setBook(b){if(W.book===b)return;W.book=b;if(b===3&&hpos<0)nextAll();open=false;save();draw()}
 function setLesson(n){W.lesson=n;W.i=0;open=false;save();draw()}
@@ -145,10 +154,12 @@ function move(d,ev){if(ev)ev.stopPropagation();if(W.book===3){if(d>0)nextAll();e
 function flip(){if(swiped){swiped=false;return}open=!open;drawCard()}
 function togglePy(){showPy=!showPy;LS.set("hc_py",showPy);$("#pyBtn").classList.toggle("on",showPy);toast(showPy?"Пиньинь виден сразу":"Пиньинь — после переворота");drawCard()}
 function draw(){
-  $("#bA").classList.toggle("on",W.book===1); $("#bC").classList.toggle("on",W.book===3);
+  [["#bA",1],["#bC",3]].forEach(([s,b])=>{$(s).classList.toggle("on",W.book===b);$(s).setAttribute("aria-pressed",W.book===b)});
   if(W.book===3){$("#lessons").style.display="none";$("#topic").innerHTML=`Все слова · ${ALL.length} · `+statsLine();if(hpos<0)nextAll();drawCard();return}
   $("#lessons").style.display="";
-  $("#lessons").innerHTML=LESSONS.map(L=>`<button class="${L.n===W.lesson?"on":""}" title="${esc(L.ru)}" onclick="setLesson(${L.n})">${L.n}</button>`).join("");
+  const back=keepFocus($("#lessons"));
+  $("#lessons").innerHTML=LESSONS.map(L=>`<button class="${L.n===W.lesson?"on":""}" title="${esc(L.ru)}" aria-label="Урок ${L.n}: ${esc(L.ru)}" aria-pressed="${L.n===W.lesson}" onclick="setLesson(${L.n})">${L.n}</button>`).join("");
+  back();
   const L=LESSONS[W.lesson-1]; $("#topic").innerHTML=`Урок ${W.lesson} · ${esc(L.ru)}`;
   drawCard();
 }
@@ -157,7 +168,7 @@ let KW=1;
 function fit(){
   const s0=Math.min(innerWidth/400,innerHeight/620);
   const kc=Math.max(.3,s0<1?Math.pow(s0,1.6):Math.pow(s0,.5));
-  $("#ctrl").style.zoom=kc; const card=$("#card"); card.style.margin=`0 ${12*kc}px ${12*kc}px`;
+  $("#ctrl").style.zoom=kc; const card=$("#card"); card.style.margin=`0 ${12*kc}px 0`; $("#foot").style.zoom=Math.min(1.2,Math.max(1,kc));
   const was=open; open=true; renderCard();               // размер — по перевёрнутой карточке, чтобы переворот не вылезал
   const fits=z=>{const c=card.querySelector(".ci");c.style.zoom=z;return c.scrollHeight<=c.clientHeight+1&&c.scrollWidth<=c.clientWidth+1};
   let lo=.15,hi=Math.max(2,s0);
@@ -167,19 +178,25 @@ function fit(){
 addEventListener("resize",fit);
 function drawCard(){fit()}
 function cur(){if(W.book===3){if(hpos<0)nextAll();const x=ALL[hist[hpos]];return {v:x.v,n:x.l,id:x.id}}const list=VOCAB[W.lesson]||VOCAB[W.lesson=1];if(!(W.i>=0&&W.i<list.length))W.i=0;return {v:list[W.i],n:W.lesson}}
+// карточка рисуется заново при каждом нажатии — вернуть фокус на ту же кнопку (клавиатура, чтение с экрана)
+function keepFocus(box){const a=document.activeElement,k=box.contains(a)&&(a.getAttribute("onclick")||"").slice(0,24);
+  return()=>{if(k)[...box.querySelectorAll("button,a")].find(b=>(b.getAttribute("onclick")||"").startsWith(k))?.focus()}}
 function renderCard(){
   const {v,n,id}=cur(); let cnt,extra="";
   if(W.book===3){const r=RATE[id]||0;cnt=`урок ${n}`;
-    extra=`<div class="rate">${[[3,"😄","Знаю хорошо — показывать реже"],[2,"🙂","Знаю так себе"],[1,"😟","Не знаю — показывать чаще"]].map(([k,e,t])=>`<button class="${r===k?"on":""}" title="${t}" onclick="rate(${k},event)">${e}</button>`).join("")}</div>`}
+    extra=`<div class="rate">${[[3,"😄","Знаю хорошо — показывать реже"],[2,"🙂","Знаю так себе"],[1,"😟","Не знаю — показывать чаще"]].map(([k,e,t])=>`<button class="${r===k?"on":""}" title="${t}" aria-label="${t}" aria-pressed="${r===k}" onclick="rate(${k},event)">${e}</button>`).join("")}</div>`}
   else cnt=`${W.i+1} из ${VOCAB[W.lesson].length}`;
+  const back=keepFocus($("#card"));
   $("#card").innerHTML=`<div class="ci" style="zoom:${KW}"><div class="cnt">${cnt}</div>
-   <button class="arrow l" title="Предыдущее слово" onclick="move(-1,event)">‹</button>
-   <button class="arrow r" title="Следующее слово" onclick="move(1,event)">›</button>
-   <div class="big hz">${esc(v[0])}${sayBtn(v[0],n)}</div>
+   <button class="arrow l" title="Предыдущее слово" aria-label="Предыдущее слово" onclick="move(-1,event)">‹</button>
+   <button class="arrow r" title="Следующее слово" aria-label="Следующее слово" onclick="move(1,event)">›</button>
+   <button class="flip" aria-expanded="${open}" onclick="event.stopPropagation();flip()">${open?"Скрыть перевод":"Показать перевод"}</button>
+   <div class="big hz" lang="zh-CN">${esc(v[0])}${sayBtn(v[0],n)}</div>
    ${open||showPy?`<div class="py">${esc(v[1])}</div>`:""}
    ${open?`<div class="lbl">перевод</div><div class="tr">${esc(v[2])}</div>
-     ${v[3]?`<div class="lbl">пример</div><div class="exs hz">${esc(v[3])}${sayBtn(v[3],n)}</div><div class="expy">${esc(v[4])}</div><div class="exru">${esc(v[5])}</div>`:""}`
+     ${v[3]?`<div class="lbl">пример</div><div class="exs hz" lang="zh-CN">${esc(v[3])}${sayBtn(v[3],n)}</div><div class="expy">${esc(v[4])}</div><div class="exru">${esc(v[5])}</div>`:""}`
    :""}${extra}</div>`;
+  back();
 }
 // ---------- свайп влево/вправо на телефоне ----------
 let sx=0,sy=0,swiped=false;
@@ -200,7 +217,7 @@ setZoom(LS.get("hc_zoom",1));
 setLook(LOOKS.some(x=>x[0]===LS.get("hc_look"))?LS.get("hc_look"):(matchMedia("(prefers-color-scheme: dark)").matches?"night":"peach"));
 setFont(FONTS.some(x=>x[0]===LS.get("hc_font"))?LS.get("hc_font"):"round");
 $("#pyBtn").classList.toggle("on",showPy);
-document.addEventListener("keydown",e=>{if(saverOn()){e.preventDefault();stopSaver();return}if(e.key==="ArrowRight")move(1);else if(e.key==="ArrowLeft")move(-1);else if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}
+document.addEventListener("keydown",e=>{if(saverOn()){e.preventDefault();stopSaver();return}if(e.target.id==="zr")return;if(e.key==="ArrowRight")move(1);else if(e.key==="ArrowLeft")move(-1);else if(e.key===" "||e.key==="Enter"){if(e.target.closest("button,a,input"))return;e.preventDefault();flip()}
   else if(W.book===3&&["1","2","3"].includes(e.key)){const n={"1":3,"2":2,"3":1}[e.key];rate(n,{stopPropagation(){}})}});
 draw();
 // ---------- «Дрёма»: слова сменяются сами (кнопка ☾ или 3 минуты без касаний) ----------
@@ -209,7 +226,7 @@ const saverOn=()=>$("#saver").classList.contains("on");
 function svShow(first){
   const i=wpick(svRecent); svRecent.push(i); if(svRecent.length>30)svRecent.shift();
   const x=ALL[i], sv=$("#sv"), bar=$("#svbar");
-  const put=()=>{sv.innerHTML=`<div class="svhz hz">${esc(x.v[0])}</div><div class="svpy">${esc(x.v[1])}</div><div class="svtr">${esc(x.v[2])}</div>`;sv.classList.remove("out");
+  const put=()=>{sv.innerHTML=`<div class="svhz hz" lang="zh-CN">${esc(x.v[0])}</div><div class="svpy">${esc(x.v[1])}</div><div class="svtr">${esc(x.v[2])}</div>`;sv.classList.remove("out");
     bar.classList.remove("run");void bar.offsetWidth;bar.classList.add("run")};
   if(first)put(); else{sv.classList.add("out");setTimeout(put,900)}
 }
